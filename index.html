@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pythonic Specimen</title>
+    
+    <!-- PyScript Assets -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        :root {
+            --primary: #00ff88;
+            --bg: #0f172a;
+        }
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #container {
+            text-align: center;
+            padding: 2rem;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transition: transform 0.3s;
+        }
+        /* The Animating Icon */
+        .dna-icon {
+            font-size: 50px;
+            display: inline-block;
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotateY(0deg) scale(1); color: #00ff88; }
+            50% { transform: rotateY(180deg) scale(1.2); color: #00d4ff; }
+            100% { transform: rotateY(360deg) scale(1); color: #00ff88; }
+        }
+        .status-box {
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+        #py-output {
+            font-family: 'Courier New', Courier, monospace;
+            background: #000;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <!-- Markdown-style Header -->
+        <div class="dna-icon">🧬</div>
+        <h1># Project: Hidden Logic</h1>
+        <p>---</p>
+        <p><em>"Precision in nature, precision in code."</em></p>
+
+        <div class="status-box">
+            [ SYSTEM STATUS: <span id="status">INITIALIZING</span> ]
+        </div>
+
+        <div id="py-output"></div>
+    </div>
+
+    <!-- The Surprise Logic (Python) -->
+    <script type="py">
+        import js
+        from datetime import datetime
+        import random
+
+        # A quick Python function running in your browser
+        def surprise_event():
+            output_div = js.document.getElementById("py-output")
+            status_span = js.document.getElementById("status")
+            
+            # Logic for the user
+            names = ["Satyajit sir", "The Polymath", "The Digital Da Vinci"]
+            selected_name = random.choice(names)
+            
+            now = datetime.now().strftime("%H:%M:%S")
+            
+            # Update the UI from Python
+            status_span.innerHTML = "ACTIVE"
+            output_div.innerHTML = f"Compiled for: {selected_name}<br>Timestamp: {now}<br>Verdict: 100% Secure."
+
+        # Run the function
+        surprise_event()
+    </script>
+
+</body>
+</html>
