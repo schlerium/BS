@@ -3,167 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Pythonic Cipher</title>
-    
-    <!-- PyScript Assets -->
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
-    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
-
+    <title>Icon Showcase - Satyajit Sir</title>
     <style>
-        :root {
-            --bg: #ffffff;
-            --text: #000000;
-            --faint-gray: #f4f4f4;
-            --line-color: #333333;
-        }
-
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
+            height: 100vh;
             margin: 0;
-            letter-spacing: -0.5px;
+            color: #333;
         }
 
-        #main-wrapper {
+        .container {
             text-align: center;
+            background: white;
             padding: 3rem;
-            width: 80%;
-            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
 
-        /* --- Minimalist Line-Art Icon (CSS) --- */
-        .icon-container {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 2rem auto;
-            position: relative;
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2f3;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
         }
 
-        .line {
-            position: absolute;
-            background-color: var(--line-color);
-            border-radius: 2px;
-            transition: all 0.5s ease-in-out; /* The smooth dynamic feel */
+        .icon-wrapper:hover {
+            transform: scale(1.1) rotate(90deg);
         }
 
-        /* Line 1: Horizontal top */
-        .line-1 {
-            top: 20px; left: 10px; right: 10px; height: 3px;
-        }
-        /* Line 2: Horizontal middle (starts shorter) */
-        .line-2 {
-            top: 30px; left: 10px; width: 15px; height: 3px;
-        }
-        /* Line 3: Horizontal bottom */
-        .line-3 {
-            bottom: 20px; left: 10px; right: 10px; height: 3px;
+        .icon-wrapper img {
+            width: 40px;
+            height: auto;
         }
 
-        /* The Animation Class (triggered by Python) */
-        .icon-container.active .line-1 {
-            transform: translateY(10px) rotate(45deg);
-        }
-        .icon-container.active .line-2 {
-            opacity: 0;
-            width: 0;
-        }
-        .icon-container.active .line-3 {
-            transform: translateY(-10px) rotate(-45deg);
-        }
-
-        /* --- Text Styling --- */
         h1 {
             font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0 0 1rem 0;
+            margin-bottom: 0.5rem;
         }
 
-        .divider {
-            height: 1px;
-            background-color: #eaeaea;
-            width: 100%;
-            margin: 1.5rem 0;
-        }
-
-        #py-output {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9rem;
+        p {
             color: #666;
-            background-color: var(--faint-gray);
-            padding: 1.5rem;
-            border-radius: 8px;
-            min-height: 50px;
-            border: 1px solid #eee;
-            text-align: left;
-            line-height: 1.6;
+            margin-bottom: 2rem;
         }
 
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
 
-    <div id="main-wrapper">
-        
-        <!-- The Minimalist Icon -->
-        <div class="icon-container" id="animated-icon">
-            <div class="line line-1"></div>
-            <div class="line line-2"></div>
-            <div class="line line-3"></div>
+    <div class="container">
+        <div class="icon-wrapper">
+            <!-- Representing your uploaded icon -->
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAXElEQVR4nO2W0QqAIAxF7///6B6C6CHao8YpS0ToS90OnAtit80REfV07S0i8u766HNo96pI9S8An869idv77YCHp6S79yZuf78AAnizFf8rYAnYAnYAnS8CHpgP9mIdv369Y9YAAAAASUVORK5CYII=" alt="Options Icon">
         </div>
-
-        <h1>System.Cipher</h1>
-        <div class="divider"></div>
-
-        <div id="py-output">
-            Loading Python environment...
-        </div>
+        <h1>Settings & More</h1>
+        <p>A minimalist interface for your next big project.</p>
     </div>
 
-    <!-- The Secret Logic (Python) -->
-    <script type="py">
-        import js
-        from datetime import datetime
-        import random
-        import asyncio
-
-        # The core logic
-        async def generate_cipher():
-            output_div = js.document.getElementById("py-output")
-            icon = js.document.getElementById("animated-icon")
-            
-            # --- Python controls the UI animation ---
-            # Wait a moment, then "activate" the icon smoothly
-            await asyncio.sleep(1)
-            icon.classList.add("active")
-            
-            # Logic for the user
-            titles = ["The Forensic Mind", "The Digital Da Vinci", "The Rourkela Polymath"]
-            selected_title = random.choice(titles)
-            
-            now = datetime.now()
-            date_str = now.strftime("%Y.%m.%d")
-            time_str = now.strftime("%H:%M:%S")
-            
-            # Formulating a clean, structured output
-            final_output = f"""
-> USER IDENTIFIED: {selected_title}<br>
-> DATE: {date_str}<br>
-> TIME: {time_str}<br>
-> STATUS: Operational.<br>
-            """
-            
-            # Update the UI from Python
-            output_div.innerHTML = final_output
-
-        # Run the asynchronous function
-        asyncio.ensure_future(generate_cipher())
-    </script>
+    <footer>
+        <a href="https://lordicon.com/">Icons by Lordicon.com</a>
+    </footer>
 
 </body>
 </html>
