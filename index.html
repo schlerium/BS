@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Pythonic Specimen</title>
+    <title>The Pythonic Cipher</title>
     
     <!-- PyScript Assets -->
     <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
@@ -11,95 +11,158 @@
 
     <style>
         :root {
-            --primary: #00ff88;
-            --bg: #0f172a;
+            --bg: #ffffff;
+            --text: #000000;
+            --faint-gray: #f4f4f4;
+            --line-color: #333333;
         }
+
         body {
             background-color: var(--bg);
-            color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            overflow: hidden;
+            letter-spacing: -0.5px;
         }
-        #container {
+
+        #main-wrapper {
             text-align: center;
-            padding: 2rem;
-            border: 2px solid var(--primary);
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
-            transition: transform 0.3s;
+            padding: 3rem;
+            width: 80%;
+            max-width: 500px;
         }
-        /* The Animating Icon */
-        .dna-icon {
-            font-size: 50px;
-            display: inline-block;
-            animation: spin 4s linear infinite;
+
+        /* --- Minimalist Line-Art Icon (CSS) --- */
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 2rem auto;
+            position: relative;
         }
-        @keyframes spin {
-            0% { transform: rotateY(0deg) scale(1); color: #00ff88; }
-            50% { transform: rotateY(180deg) scale(1.2); color: #00d4ff; }
-            100% { transform: rotateY(360deg) scale(1); color: #00ff88; }
+
+        .line {
+            position: absolute;
+            background-color: var(--line-color);
+            border-radius: 2px;
+            transition: all 0.5s ease-in-out; /* The smooth dynamic feel */
         }
-        .status-box {
-            margin-top: 20px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: var(--primary);
+
+        /* Line 1: Horizontal top */
+        .line-1 {
+            top: 20px; left: 10px; right: 10px; height: 3px;
         }
+        /* Line 2: Horizontal middle (starts shorter) */
+        .line-2 {
+            top: 30px; left: 10px; width: 15px; height: 3px;
+        }
+        /* Line 3: Horizontal bottom */
+        .line-3 {
+            bottom: 20px; left: 10px; right: 10px; height: 3px;
+        }
+
+        /* The Animation Class (triggered by Python) */
+        .icon-container.active .line-1 {
+            transform: translateY(10px) rotate(45deg);
+        }
+        .icon-container.active .line-2 {
+            opacity: 0;
+            width: 0;
+        }
+        .icon-container.active .line-3 {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+
+        /* --- Text Styling --- */
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #eaeaea;
+            width: 100%;
+            margin: 1.5rem 0;
+        }
+
         #py-output {
             font-family: 'Courier New', Courier, monospace;
-            background: #000;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            background-color: var(--faint-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            min-height: 50px;
+            border: 1px solid #eee;
+            text-align: left;
+            line-height: 1.6;
         }
+
     </style>
 </head>
 <body>
 
-    <div id="container">
-        <!-- Markdown-style Header -->
-        <div class="dna-icon">🧬</div>
-        <h1># Project: Hidden Logic</h1>
-        <p>---</p>
-        <p><em>"Precision in nature, precision in code."</em></p>
-
-        <div class="status-box">
-            [ SYSTEM STATUS: <span id="status">INITIALIZING</span> ]
+    <div id="main-wrapper">
+        
+        <!-- The Minimalist Icon -->
+        <div class="icon-container" id="animated-icon">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+            <div class="line line-3"></div>
         </div>
 
-        <div id="py-output"></div>
+        <h1>System.Cipher</h1>
+        <div class="divider"></div>
+
+        <div id="py-output">
+            Loading Python environment...
+        </div>
     </div>
 
-    <!-- The Surprise Logic (Python) -->
+    <!-- The Secret Logic (Python) -->
     <script type="py">
         import js
         from datetime import datetime
         import random
+        import asyncio
 
-        # A quick Python function running in your browser
-        def surprise_event():
+        # The core logic
+        async def generate_cipher():
             output_div = js.document.getElementById("py-output")
-            status_span = js.document.getElementById("status")
+            icon = js.document.getElementById("animated-icon")
+            
+            # --- Python controls the UI animation ---
+            # Wait a moment, then "activate" the icon smoothly
+            await asyncio.sleep(1)
+            icon.classList.add("active")
             
             # Logic for the user
-            names = ["Satyajit sir", "The Polymath", "The Digital Da Vinci"]
-            selected_name = random.choice(names)
+            titles = ["The Forensic Mind", "The Digital Da Vinci", "The Rourkela Polymath"]
+            selected_title = random.choice(titles)
             
-            now = datetime.now().strftime("%H:%M:%S")
+            now = datetime.now()
+            date_str = now.strftime("%Y.%m.%d")
+            time_str = now.strftime("%H:%M:%S")
+            
+            # Formulating a clean, structured output
+            final_output = f"""
+> USER IDENTIFIED: {selected_title}<br>
+> DATE: {date_str}<br>
+> TIME: {time_str}<br>
+> STATUS: Operational.<br>
+            """
             
             # Update the UI from Python
-            status_span.innerHTML = "ACTIVE"
-            output_div.innerHTML = f"Compiled for: {selected_name}<br>Timestamp: {now}<br>Verdict: 100% Secure."
+            output_div.innerHTML = final_output
 
-        # Run the function
-        surprise_event()
+        # Run the asynchronous function
+        asyncio.ensure_future(generate_cipher())
     </script>
 
 </body>
